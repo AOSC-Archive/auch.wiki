@@ -30,7 +30,7 @@ The default operating system is Linux. For OSes other than Linux, write the OS n
 
 ## Flavors and preferences
 
-Flavors means 
+Flavors means the programs compiled with different configurations.
 
 ## Package metadata
 
