@@ -10,6 +10,14 @@ Anthon Uniform Configuration Helper (`auch`) is a command line application with 
 
 ## Package naming convensions
 
+Packages are named in the following format:
+
+    pkgname~flavor:version[architecture]
+
+For example:
+
+    python3-tensorflow~cuda:0.7[x86_64]
+
 ## Flavors and preferences
 
 ## Package metadata
