@@ -24,7 +24,7 @@ That is to say, the filesystem is unique to every program, `virtrootfs` provides
 
 By default, a package can only see its own files, files from its dependency packages, and files from its dependency's dependencies.
 
-In addition, the package can see files "exported" from other packages. That is to say, the package "nginx" should export the file "/usr/lib/systemd/system/nginx.service" to the package "systemd", allowing "systemd" to manage this service.
+In addition, the package can see files "exported" from other packages. That is to say, the package `nginx` should export the file `/usr/lib/systemd/system/nginx.service` to the package `systemd`, allowing `systemd` to manage this service.
 
 ## Storage and index format
 
