@@ -2,7 +2,7 @@ Virtual Root Filesystem (`virtrootfs`) is a filesystem driver, possibility FUSE 
 
 `Virtrootfs` allow different applications to see only minimal necessary files in `/usr` and `/opt`.
 
-For example, when someone starts the application "gnome-chess", the application will probably only see `/usr/lib/gtk-3.so`, but not `/usr/libQt5Gui.so`, even if the latter is installed.
+For example, when someone starts the application "gnome-chess", the application will probably only see `/usr/lib/gtk-3.so`, but not `/usr/lib/libQt5Gui.so`, even if the latter is installed.
 
 By doing this, we are solving two problems:
 
