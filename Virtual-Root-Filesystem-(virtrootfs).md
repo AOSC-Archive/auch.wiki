@@ -14,7 +14,7 @@ We can even allow the user to install packages of other architectures along with
 
 ## Package storage
 
-When a package is installed with `auch`, the actual files are extracted into `/var/packages/<package name>`. An index will be generated there to speed up file lookup process.
+When a package is installed with `auch`, the actual files are extracted into `/var/auch/<package name>`. An index will be generated there to speed up file lookup process.
 
 When a certain program requests any file in `/usr` or `/opt`, `virtrootfs` will check the index file and provide the corresponding file to the program.
 
