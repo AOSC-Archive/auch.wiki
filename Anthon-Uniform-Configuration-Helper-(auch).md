@@ -14,9 +14,13 @@ Packages are named in the following format:
 
     pkgname~flavor:version[architecture]
 
-For example:
+Where only "flavor" portion is optionally specified. The example below shows the package `python3-tensorflow`, of `cuda` flavor (with CUDA support), version `0.7`, and built for `x86_64`:
 
     python3-tensorflow~cuda:0.7[x86_64]
+
+When providing the "default", or "official" variant of the package `python3-tensorflow`, of same version and target architecture, it can be presented as below:
+
+    python3-tensorflow:0.7[x86_64]
 
 ## Architectures
 
