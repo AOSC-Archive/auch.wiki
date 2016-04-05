@@ -1,6 +1,6 @@
 # Anthon Open Source Compilation
 
-Anthon Open Source Compilation is a Linux software distribution aiming to simplify the work for developers, packagers, and users.
+Anthon Open Source Compilation (AOSC) is a Linux software distribution aiming to simplify the work for developers, packagers, and users.
 
 By introducing a uniform dependency management mechanism and virtual root filesystem, AOSC can have multiple duplications of a certain application installed in the system with inter-package conflict resolved without pain.
 
