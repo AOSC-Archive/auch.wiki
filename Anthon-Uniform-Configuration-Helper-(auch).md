@@ -8,7 +8,7 @@ Anthon Uniform Configuration Helper (`auch`) is a command line application with 
 
 - Setting flavor preferences
 
-## Package naming convensions
+## Package naming conventions
 
 Packages are named in the following format:
 
