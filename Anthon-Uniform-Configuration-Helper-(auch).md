@@ -122,7 +122,7 @@ But it brings a problem: there are too many shells other than "bash" to list com
 
 In the previous section, a problem emerges that shells comes in with variety. Applications could not export to so many shells.
 
-Here comes the metapackage named `.apps`. It has a filename as `_apps:1.0-1[any].aoch.tar.xz` and contains no files. `Vim` can export `/usr/bin/vim` to `.apps`. Then `bash` depends on `.apps`. Nearly all applications exports their `/usr/bin/*` to `.apps`, and nearly all shells (CLI: `zsh` or GUI: `gnome-shell`) depends on `.apps`.
+Here comes the metapackage named `.apps`. It has a filename as `_apps:1.0-1[any].auch.tar.xz` and contains no files. `Vim` can export `/usr/bin/vim` to `.apps`. Then `bash` depends on `.apps`. Nearly all applications exports their `/usr/bin/*` to `.apps`, and nearly all shells (CLI: `zsh` or GUI: `gnome-shell`) depends on `.apps`.
 
 Apart from `.apps`, we have its friends. They are:
 
