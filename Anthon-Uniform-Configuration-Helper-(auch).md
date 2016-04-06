@@ -108,7 +108,7 @@ After `/etc/auch/pref.conf` was scanned to the last line, unknown portions will 
 
 2. `Architecture` is set to `ARCHS` parameters in `/etc/auch/auch.conf`.
 
-3. `Version` is set to the latest version.
+3. `Version` is set to the latest version, first installed then uninstalled.
 
 4. `Flavor` is set to empty, then the smallest flavor in dictionary order.
 
