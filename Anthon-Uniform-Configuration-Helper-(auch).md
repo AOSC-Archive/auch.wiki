@@ -130,6 +130,8 @@ Apart from `.apps`, we have its friends. They are:
 
 - `.docs`: Manuals, documentations, licenses, such as `/usr/share/man/man1/man.1.gz`.
 
+- `.fonts`: GUI fonts, such as `/usr/share/fonts/source-han-sans/soure-han-sans.ttc`.
+
 Note: Metapackages have a name starting with a dot (`.`), making it hidden from normal package listings. But their filenames start with an underline (`_`), which prevents silly repository mirror sites from forgetting to sync these files.
 
 ## Installation scripts
