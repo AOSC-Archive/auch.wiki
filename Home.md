@@ -1,6 +1,6 @@
 # Anthon Open Source Compilation
 
-_“Imagine there’s no defaults...”_
+_“Imagine there’s no defaults…”_
 
 Anthon Open Source Compilation (AOSC) is a Linux software distribution aiming to simplify the work for developers, packagers, and users.
 
