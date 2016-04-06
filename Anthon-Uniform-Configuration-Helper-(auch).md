@@ -110,7 +110,7 @@ After `/etc/auch/pref.conf` was scanned to the last line, unknown portions will 
 
 3. `Version` is set to the latest version, first installed then uninstalled.
 
-4. `Flavor` is set to empty, then the smallest flavor in dictionary order.
+4. `Flavor` is set to empty, then the first flavor in dictionary order.
 
 ## Package metadata
 
