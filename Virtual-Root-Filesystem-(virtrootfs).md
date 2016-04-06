@@ -1,4 +1,4 @@
-Virtual Root Filesystem (`virtrootfs`) is a filesystem driver, possibility FUSE driver, mounted on `/usr` and `/opt`.
+Virtual Root Filesystem (`virtrootfs`) is a filesystem driver, possibility FUSE driver (at least for our first release), mounted on `/usr` and `/opt`.
 
 `Virtrootfs` allow different applications to see only minimal necessary files in `/usr` and `/opt`.
 
