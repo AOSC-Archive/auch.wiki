@@ -82,11 +82,25 @@ The package name can be specified in any of the following format, called "packag
     operator pkgname:version[architecture]
     pkgname[architecture]
 
-Note 1: `operator` can be `<`, `<=`, `>=`, `>`, or empty (means equal).
+Note 1: `Operator` can be `<`, `<=`, `>=`, `>`, or empty (means equal).
 
-Note 2: `flavor` can be empty (a bare `~` notation), denoting the "default" flavor, which is different from omitting the `flavor` portion.
+Note 2: `Flavor` can be empty (a bare `~` notation), denoting the "default" flavor, which is different from omitting the `flavor` portion.
 
-An editable preference file is stored in `/etc/auch/pref.conf`. Each line contains a package qualifier. `Auch` compares each line with the package qualifier provided. The first matching package qualifier will be used to restart the match procedure.
+Note 3: `Version` can be `latest`, which matches to the latest version, installed or uninstalled, ever known to `auch`.
+
+Note 4: Globbing characters (`*`, `?`) can be used
+
+An editable preference file is stored in `/etc/auch/pref.conf`. Each line contains a package qualifier. `Auch` compares each line with the given package qualifier. The first package qualifier， matching every portion of the given package qualifier, but provides more portions than the given one, will be used to restart the match procedure.
+
+After `/etc/auch/pref.conf` was scanned to the last line, unknown portions will be filled with the following rules:
+
+1. Matching algorithm tries installed packages first, then uninstalled, for each match, `architecture` goes first, then `version`, then `flavor`.
+
+2. `Architecture` is set to `ARCHS` parameters in `/etc/auch/auch.conf`.
+
+3. `Version` is set to the latest version.
+
+4. `Flavor` is set to empty, then the smallest flavor in dictionary order.
 
 ## Package metadata
 
