@@ -118,7 +118,19 @@ The package `nginx` should export the file `/usr/lib/systemd/system/nginx.servic
 
 But it brings a problem: there are too many shells other than "bash" to list completely in `.PKGINFO`. The problem is solved by introducing metapackages.
 
-## Metapackage `.apps` and their friends
+## Metapackage `.apps` and its friends
+
+In the previous section, a problem emerges that shells comes in with variety. Applications could not export to so many shells.
+
+Here comes the metapackage named `.apps`. It has a filename as `_apps:1.0-1[any].aoch.tar.xz` and contains no files. `Vim` can export `/usr/bin/vim` to `.apps`. Then `bash` depends on `.apps`. Nearly all applications exports their `/usr/bin/*` to `.apps`, and nearly all shells (CLI: `zsh` or GUI: `gnome-shell`) depends on `.apps`.
+
+Apart from `.apps`, we have its friends. They are:
+
+- `.services`: Service configuration files, such as `/usr/lib/systemd/system/nginx.service`.
+
+- `.docs`: Manuals, documentations, licenses, such as `/usr/share/man/man1/man.1.gz`.
+
+Note: Metapackages have a name starting with a dot (`.`), which making it hidden from normal package listings. But its filenames start with an underline (`_`), which prevents silly repository mirror sites from forgetting to sync these files.
 
 ## Installation scripts
 
