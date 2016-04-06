@@ -76,19 +76,29 @@ The package name can be specified in any of the following format, called "packag
 
     pkgname
     pkgname~flavor
-    operator pkgname~flavor:version
-    operator pkgname~flavor:version[architecture]
-    operator pkgname:version
-    operator pkgname:version[architecture]
+    pkgname~flavor:version
+    pkgname~flavor:version[architecture]
+    pkgname:version
+    pkgname:version[architecture]
     pkgname[architecture]
 
-Note 1: `Operator` can be `<`, `<=`, `>=`, `>`, or empty (means equal).
+Note 1: `Flavor` can be empty (a bare `~` notation), denoting the "default" flavor, which is different from omitting the `flavor` portion.
 
-Note 2: `Flavor` can be empty (a bare `~` notation), denoting the "default" flavor, which is different from omitting the `flavor` portion.
+Note 2: Globbing characters (`*`, `?`) can be used in `pkgname`, `flavor`, and `architecture`
 
-Note 3: `Version` can be `latest`, which matches to the latest version, installed or uninstalled, ever known to `auch`.
+Note 3: `Version` has the any of the following format:
 
-Note 4: Globbing characters (`*`, `?`) can be used
+- `latest`: the latest installed or uninstalled version.
+- `v1`: use a stepped matching algorithm, e.g. `2` will match the latest installed version named `2.x`, or uninstalled if not found.
+- `=v1`: exact version match.
+- `<v1`: the latest installed version older than `v1`, or uninstalled if not found.
+- `<=v1`: the latest installed version older than or exactly equal to `v1`, or uninstalled if not found.
+- `>v2`: the latest installed version, newer than `v2`, or `latest`, if not found.
+- `>=v2`: the latest installed version , newer than or exactly equal to `v2`, or `latest`, if not found.
+- `v1<v2`: the latest version `x` matching `v1<x && x<v2`, or uninstalled if not found.
+- `v1<=v2`: the latest version `x` matching `v1<x && x<=v2`, or uninstalled if not found.
+- `v2>=v1`: the latest version `x` matching `v1<=x && x<v2`, or uninstalled if not found.
+- `v1..v2`: the latest version `x` matching `v1<=x && x<=v2`, or uninstalled if not found.
 
 An editable preference file is stored in `/etc/auch/pref.conf`. Each line contains a package qualifier. `Auch` compares each line with the given package qualifier. The first package qualifier， matching every portion of the given package qualifier, but provides more portions than the given one, will be used to restart the match procedure.
 
