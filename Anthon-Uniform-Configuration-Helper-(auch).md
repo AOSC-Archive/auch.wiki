@@ -12,13 +12,17 @@ Anthon Uniform Configuration Helper (`auch`) is a command line application with 
 
 Packages are named in the following format:
 
-    pkgname~flavor:version[architecture].pkg.tar.xz
+    pkgname~flavor:version[architecture:target].pkg.tar.xz
 
 The example below shows the package `python3-tensorflow`, of `cuda` flavor (configured with CUDA acceleration feature), version 0.7-1, for a host architecture of "x86_64":
 
     python3-tensorflow~cuda:0.7-1[x86_64].pkg.tar.xz
 
-## Architectures
+The example below shows the package `gcc`, of `gcj` flavor (configured with Java support enabled), version 5.3.0-2, for a host architecture of "x86_64" and a target architecture of "armv7hl":
+
+    gcc~gcj:5.3.0-2[x86_64:armv7hl].pkg.tar.xz
+
+## Architectures and Targets
 
 AOSC allows installing packages for architectures that can not be executed directly. This makes cross compiling easier than ever before.
 
@@ -29,6 +33,8 @@ If a package has a tuning for a specific hardware model or a instruction subset,
 The default operating system is Linux. For OSes other than Linux, write the OS name afterwards: `cygwin`, `freebsd`, `mingw-w64`, `win32`, etc.
 
 If a certain package is platform-independent, such as database files or programs written in portable scripting language, the architecture is written as `any`.
+
+The "target" part above is used for cross-compiling compilers. It follows the same format as "architecture". Most packages do not need this part, except toolchains. When this part is omitted, the default value is same as "architecture".
 
 ## Flavors and preferences
 
