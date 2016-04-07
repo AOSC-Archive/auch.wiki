@@ -146,4 +146,23 @@ Note: Metapackages have a name starting with a dot (`.`), making it hidden from 
 
 ## Installation scripts
 
+// TODO
+
 ## Virtroot environment
+
+The user can start a program inside an environment with given packages imported.
+
+For example, if the user has `vim:7.3` and `vim:7.4` installed, `vim:7.4` preferred, and decided to use `vim:7.3` temporarily. That user may type:
+
+    auch env vim:7.3 -- vim
+
+That will start program `vim` inside a `vim:7.3` environment.
+
+The new environment can be on top of the current environment the user is using, by setting `-a` (append) flag. This is useful while developing software. For example:
+
+    auch env -a autoconf automake openssl:1.0 -- bash
+    ./configure && make
+
+The `-- bash` portion may be omitted, then the default shell (usually `bash`) will be used.
+
+On implementing this feature, `auch env` resolves the package qualifiers provided by the user, and output a list of full package names into a temporary file under `/var/run/auch/env/`. Then the environment variable `AUCH_ENV` will be set to the name of that file. `Virtrootfs` provides the corresponding files according to the environment variable `AUCH_ENV` of each process.
