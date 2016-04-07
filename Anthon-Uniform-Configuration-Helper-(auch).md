@@ -146,7 +146,11 @@ Note: Metapackages have a name starting with a dot (`.`), making it hidden from 
 
 ## Installation scripts
 
-// TODO
+A package can set "hooks" and "triggers". "Triggers" can be `installing`, `installed`, `uninstalling`, `uninstalled`, `prefchanged` (preference changed), or an arbitrary string (named triggers). "Hooks" are commands to execute when the condition of a trigger happens.
+
+Hooks can be redirected to another named trigger. For example, the package `man-db` has a trigger named `update-man-db`. The package `vim` may choose to redirect the `installed` trigger to `update-man-db`, so that each time a new version of `vim` is installed, the manual database is updated.
+
+Multiple packages can have identical named triggers, all of them are fired. A hook may be redirected to for multiple times, `auch` tries to prevent repeatedly executing a certain hook.
 
 ## Virtroot environment
 
