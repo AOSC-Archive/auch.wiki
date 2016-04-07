@@ -28,4 +28,17 @@ In addition, the package can see files "exported" from other packages. That is t
 
 ## Storage and index format
 
-// TODO
+The index of a file with path $a is stored at /var/auch/index/$a.
+
+The file content will be all the candidates for the file, each in one row.
+
+For example, the index of /usr/bin/python is at /var/auch/index/usr/bin/python. It may contains the content below:
+
+```
+python:2.7.11[x86_64]
+python:3.4.4[x86_64]
+```
+
+When accessing /usr/bin/python, virtrootfs will access /var/auch/index/usr/bin/python, and compare the content with the current environment to check out the real /usr/bin/python which is needed.
+
+All folders under /var/auch/index will be shown in the virtual rootfs. Currently it seems to be a proper solution. (TODO: find out possible bugs of empty directories)
