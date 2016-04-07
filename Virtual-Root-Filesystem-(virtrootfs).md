@@ -14,11 +14,13 @@ We can even allow the user to install packages of other architectures along with
 
 ## Package storage
 
-When a package is installed with `auch`, the actual files are extracted into `/var/auch/packages/<package name>`. An index will be generated there to speed up file lookup process.
+When a package is installed with `auch`, the actual files are extracted into `/var/auch/packages/<package name>`. An index will be generated at `/var/auch/index/` to speed up file lookup process.
 
 When a certain program requests any file in `/usr` or `/opt`, `virtrootfs` will check the index file and provide the corresponding file to the program.
 
 That is to say, the filesystem is unique to every program, `virtrootfs` provides files according to their package dependency information.
+
+When some program attempts to write to `/usr`, the changes will have effects on the real files at `/var/auch/packages/<package name>`. If it is a new file, the new file will be created at `/var/auch/custom/`.
 
 ## What can a package see?
 
@@ -34,11 +36,11 @@ The file content will be all the candidates for the file, each in one row.
 
 For example, the index of `/usr/bin/python` is at `/var/auch/index/usr/bin/python`. It may contains the content below:
 
-```
-python:2.7.11[x86_64]
-python:3.4.4[x86_64]
-```
+    python:2.7[x86_64]
+    python:3.5[x86_64]
 
-When accessing `/usr/bin/python`, virtrootfs will access `/var/auch/index/usr/bin/python`, and compare the content with the current environment to check out the real `/usr/bin/python` which is needed.
+When accessing `/usr/bin/python`, `virtrootfs` will access `/var/auch/index/usr/bin/python`, and compare the content with the current environment to check out the real `/usr/bin/python` which is needed.
 
-All folders under `/var/auch/index` will be shown in the virtual rootfs. Currently it seems to be a proper solution. (TODO: find out possible bugs of empty directories)
+If a file is exported from `A` to `B`, then the index file will contain a line of `B A` (with a space in the middle of two package names).
+
+Note: All directories under `/var/auch/index` will be shown in the virtual filesystem, because `virtrootfs` can not determine whether a directory contains no required files before doing a throughout calculation. It is still unknown whether any program will refuse to work when it sees extra empty directories in `/usr`, so further information is needed about this issue.
